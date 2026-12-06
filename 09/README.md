@@ -53,5 +53,9 @@ Pada tahap awal praktikum di dalam direktori kerja ~/OneDrive/Desktop/prak-dis-d
 Pembahasan : <br>
 
 
-
-
+## 3. Instalasi Paket di Keempat Direktori
+### 1. Folder 1: GraphQL Server
+### 2. Folder 2: GraphQL Client
+### 3. Folder 3: gRPC Server
+### 4. Folder 4: gRPC Client
+### 5. 
