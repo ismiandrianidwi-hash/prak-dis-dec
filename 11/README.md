@@ -88,3 +88,5 @@ Untuk berinteraksi dengan jaringan Ethereum, dilakukan instalasi dompet kripto (
 #### Pembahasan :
 
 Untuk melakukan pengujian transaksi dan pengembangan smart contract tanpa menggunakan aset kripto bernilai nyata, jaringan pada MetaMask dialihkan ke lingkungan uji coba melalui menu Manage networks dengan mengaktifkan sakelar Show test networks hingga daftar jaringan testnet seperti Sepolia muncul. Pada konfigurasi jaringan Sepolia, parameter yang digunakan meliputi Default RPC URL Infura sepolia.infura.io, Chain ID 11155111, simbol mata uang SepoliaETH, serta Block explorer URL sepolia.etherscan.io. Setelah konfigurasi jaringan disimpan dan dipilih, dompet MetaMask siap menerima token uji coba melalui faucet dengan satuan saldo SepoliaETH.
+
+### 3. Mengisi Saldo Uji Coba via Chainlink Faucet:
