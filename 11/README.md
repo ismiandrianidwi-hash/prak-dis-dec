@@ -67,7 +67,14 @@ Penjelasan Struktur Source Code Tugas 2:
 
 ## 4. Tahap 4: Konfigurasi MetaMask & Klaim Faucet Sepolia (Persiapan Smart Contract)
 
+### 1. Instalasi Ekstensi MetaMask:
 
+<img src="images/07_Pert-11.png" width="700"> <br>
+<img src="images/08_Pert-11.png" width="700"> <br>
+<img src="images/09_Pert-11.png" width="700"> <br>
+<img src="images/10_Pert-11.png" width="700"> <br>
+<img src="images/11_Pert-11.png" width="700"> <br>
+<img src="images/12_Pert-11.png" width="700"> <br>
 
 
 
