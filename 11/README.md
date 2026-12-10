@@ -77,11 +77,14 @@ Pada tahap ini dibangun simulasi blockchain sederhana bernama UtdiBlockchain di 
 <img src="images/12_Pert-11.png" width="700"> <br>
 
 #### Pembahasan :
+Untuk berinteraksi dengan jaringan Ethereum, dilakukan instalasi dompet kripto (wallet) MetaMask sebagai ekstensi pada peramban Google Chrome dengan mengakses situs resmi metamask.com dan memilih opsi Get MetaMask. Halaman kemudian diarahkan ke Chrome Web Store untuk menambahkan ekstensi resmi besutan Consensys Software Inc. melalui tombol Tambahkan ke Chrome. Setelah proses instalasi selesai, halaman onboarding ekstensi MetaMask terbuka dan dilanjutkan dengan memilih opsi Create a new wallet menggunakan metode Secret Recovery Phrase, pembuatan kata sandi lokal, serta penyimpanan frasa pemulihan guna membentuk akun Ethereum baru yang siap digunakan.
 
 ### 2. Mengaktifkan Jaringan Testnet Sepolia:
 <img src="images/13_Pert-11.png" width="700"> <br>
 <img src="images/14_Pert-11.png" width="700"> <br>
 <img src="images/15_Pert-11.png" width="700"> <br>
+<img src="images/16_Pert-11.png" width="700"> <br>
 
 #### Pembahasan :
 
+Untuk melakukan pengujian transaksi dan pengembangan smart contract tanpa menggunakan aset kripto bernilai nyata, jaringan pada MetaMask dialihkan ke lingkungan uji coba melalui menu Manage networks dengan mengaktifkan sakelar Show test networks hingga daftar jaringan testnet seperti Sepolia muncul. Pada konfigurasi jaringan Sepolia, parameter yang digunakan meliputi Default RPC URL Infura sepolia.infura.io, Chain ID 11155111, simbol mata uang SepoliaETH, serta Block explorer URL sepolia.etherscan.io. Setelah konfigurasi jaringan disimpan dan dipilih, dompet MetaMask siap menerima token uji coba melalui faucet dengan satuan saldo SepoliaETH.
