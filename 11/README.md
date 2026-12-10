@@ -76,7 +76,7 @@ Penjelasan Struktur Source Code Tugas 2:
 <img src="images/11_Pert-11.png" width="700"> <br>
 <img src="images/12_Pert-11.png" width="700"> <br>
 
+Pembahasan : <br>
 
-
-
+### 2. Mengaktifkan Jaringan Testnet Sepolia:
 
