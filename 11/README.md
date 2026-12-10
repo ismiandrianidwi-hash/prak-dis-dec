@@ -83,7 +83,7 @@ Untuk berinteraksi dengan jaringan Ethereum, dilakukan instalasi dompet kripto (
 <img src="images/13_Pert-11.png" width="700"> <br>
 <img src="images/14_Pert-11.png" width="700"> <br>
 <img src="images/15_Pert-11.png" width="700"> <br>
-<img src="images/16_Pert-11.png" width="700"> <br>
+<img src="images/17_Pert-11.png" width="700"> <br>
 
 #### Pembahasan :
 
