@@ -46,5 +46,30 @@ Pada tahap ini dilakukan pengujian fungsi kriptografi hashing menggunakan modul 
 
 ### 2. Buat file kedua bernama UtdiBlockchain.py:
 
+<img src="images/04_Pert-11.png" width="700"> <br>
+
+### 3. Buat file ketiga bernama blockchain_demo_01.py:
+
+<img src="images/05_Pert-11.png" width="700"> <br>
+
+### 4. Jalankan program demo melalui terminal:
+
+<img src="images/06_Pert-11.png" width="700"> <br>
+
+Pembahasan : <br>
+
+Pada tahap ini dibangun simulasi blockchain sederhana bernama UtdiBlockchain di dalam direktori 11/ yang terdiri dari tiga berkas program Python. Setelah mengeksekusi perintah py blockchain_demo_01.py, program menghasilkan tiga blok berurutan (Blok #0, Blok #1, dan Blok #2) yang membuktikan keterkaitan rantai kriptografi. Terlihat bahwa nilai Hash Sekarang milik Blok #0 (7d422cefa17b3248c7565b7c5b3b3c544148683dc7bb3228fc4e7e2bed4a568a) tersimpan identik sebagai Hash Sebelumnya pada Blok #1, dan nilai Hash Sekarang milik Blok #1 (d3874a1453465a9ca5aa5d42bf31da643bd87cf06987a94c6450cf8c777af7f4) menjadi Hash Sebelumnya pada Blok #2. Mekanisme penguncian berantai ini menjaga integritas data karena perubahan isi pada satu blok akan mengubah hash-nya dan memutus validitas seluruh blok setelahnya. <br>
+
+Penjelasan Struktur Source Code Tugas 2:
+- CoreBlockchain.py: Mendefinisikan cetak biru (class) satu unit blok yang menginisialisasi atribut indeks (idx), waktu pembuatan otomatis (timestamp), isi transaksi (data), referensi hash blok sebelumnya (previous_hash), nilai nonce (0), serta metode count_hash() untuk menggabungkan seluruh atribut tersebut menjadi string dan menghitung identitas SHA-256-nya.
+- UtdiBlockchain.py: Mengelola struktur rantai blok dalam bentuk list (self.chain). Saat diinisialisasi, metode init_genesis_block() otomatis membuat blok pertama (indeks 0) dengan previous_hash bernilai "0", sedangkan metode add_block() berfungsi menambahkan blok baru yang selalu mengunci dirinya menggunakan nilai hash milik blok terakhir (self.chain[-1].hash).
+- blockchain_demo_01.py: Berfungsi sebagai program utama untuk menguji simulasi dengan menginstansiasi objek UtdiBlockchain, menambahkan dua data transaksi transfer koin ke dalam rantai, lalu melakukan iterasi (looping) untuk mencetak detail indeks, data, Hash Sebelumnya, dan Hash Sekarang dari setiap blok.
+
+## 4. Tahap 4: Konfigurasi MetaMask & Klaim Faucet Sepolia (Persiapan Smart Contract)
+
+
+
+
+
 
 
