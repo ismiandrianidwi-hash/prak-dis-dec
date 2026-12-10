@@ -30,11 +30,11 @@ Pada tahap persiapan direktori kerja, seluruh file praktikum Modul 11 diorganisa
 
 <img src="images/02_Pert-11.png" width="700"> <br>
 
-Pembahasan : <br>
+#### Pembahasan : 
 
 Pada tahap ini dilakukan pengujian fungsi kriptografi hashing menggunakan modul bawaan Python hashlib dengan algoritma SHA-256 melalui mode interaktif Python (py) pada direktori 11. Setiap string teks terlebih dahulu diubah ke format byte menggunakan encode('utf-8'), diproses dengan hashlib.sha256(), dan dikonversi menjadi representasi string heksadesimal melalui metode hexdigest(). Pada percobaan pertama sempat terjadi kendala SyntaxError: '(' was never closed akibat tanda kurung tutup pada fungsi print() terakhir yang tertinggal saat pengetikan. Setelah sintaks diperbaiki dan dijalankan ulang, diperoleh hasil bahwa teks "UTDI" menghasilkan nilai hash e26d7d497c24e33ca2027102df133770c250847dd64280218fb7cb38a5127e64, sedangkan teks "Fakultas Teknologi Informasi" menghasilkan nilai hash 55763386b23c14645c89874760dd19a42023e7b67b080e4d0d142ac82ef608fa.<br>
 
-   Simpulan Hasil Hashing Tugas 1:
+   #### Simpulan Hasil Hashing Tugas 1:
    1. Panjang Output Tetap (Fixed Length): Meskipun panjang teks input berbeda (4 karakter dan 28 karakter), algoritma SHA-256 selalu menghasilkan string hash heksadesimal dengan panjang tetap yakni 64 karakter (256 bit).
    2. Deterministik & Unik: Input yang sama persis akan selalu menghasilkan nilai hash yang identik di sistem mana pun, sedangkan perubahan karakter sekecil apa pun akan menghasilkan nilai hash yang sepenuhnya berbeda.
    3. Satu Arah (One-Way Function): Nilai hash bersifat satu arah sehingga tidak dapat dikembalikan ke bentuk teks aslinya, menjadikannya mekanisme yang efektif untuk mengunci dan menjaga integritas data pada blockchain.
@@ -56,11 +56,11 @@ Pada tahap ini dilakukan pengujian fungsi kriptografi hashing menggunakan modul 
 
 <img src="images/06_Pert-11.png" width="700"> <br>
 
-Pembahasan : <br>
+#### Pembahasan : 
 
 Pada tahap ini dibangun simulasi blockchain sederhana bernama UtdiBlockchain di dalam direktori 11/ yang terdiri dari tiga berkas program Python. Setelah mengeksekusi perintah py blockchain_demo_01.py, program menghasilkan tiga blok berurutan (Blok #0, Blok #1, dan Blok #2) yang membuktikan keterkaitan rantai kriptografi. Terlihat bahwa nilai Hash Sekarang milik Blok #0 (7d422cefa17b3248c7565b7c5b3b3c544148683dc7bb3228fc4e7e2bed4a568a) tersimpan identik sebagai Hash Sebelumnya pada Blok #1, dan nilai Hash Sekarang milik Blok #1 (d3874a1453465a9ca5aa5d42bf31da643bd87cf06987a94c6450cf8c777af7f4) menjadi Hash Sebelumnya pada Blok #2. Mekanisme penguncian berantai ini menjaga integritas data karena perubahan isi pada satu blok akan mengubah hash-nya dan memutus validitas seluruh blok setelahnya. <br>
 
-Penjelasan Struktur Source Code Tugas 2:
+#### Penjelasan Struktur Source Code Tugas 2:
 - CoreBlockchain.py: Mendefinisikan cetak biru (class) satu unit blok yang menginisialisasi atribut indeks (idx), waktu pembuatan otomatis (timestamp), isi transaksi (data), referensi hash blok sebelumnya (previous_hash), nilai nonce (0), serta metode count_hash() untuk menggabungkan seluruh atribut tersebut menjadi string dan menghitung identitas SHA-256-nya.
 - UtdiBlockchain.py: Mengelola struktur rantai blok dalam bentuk list (self.chain). Saat diinisialisasi, metode init_genesis_block() otomatis membuat blok pertama (indeks 0) dengan previous_hash bernilai "0", sedangkan metode add_block() berfungsi menambahkan blok baru yang selalu mengunci dirinya menggunakan nilai hash milik blok terakhir (self.chain[-1].hash).
 - blockchain_demo_01.py: Berfungsi sebagai program utama untuk menguji simulasi dengan menginstansiasi objek UtdiBlockchain, menambahkan dua data transaksi transfer koin ke dalam rantai, lalu melakukan iterasi (looping) untuk mencetak detail indeks, data, Hash Sebelumnya, dan Hash Sekarang dari setiap blok.
@@ -76,7 +76,12 @@ Penjelasan Struktur Source Code Tugas 2:
 <img src="images/11_Pert-11.png" width="700"> <br>
 <img src="images/12_Pert-11.png" width="700"> <br>
 
-Pembahasan : <br>
+#### Pembahasan :
 
 ### 2. Mengaktifkan Jaringan Testnet Sepolia:
+<img src="images/13_Pert-11.png" width="700"> <br>
+<img src="images/14_Pert-11.png" width="700"> <br>
+<img src="images/15_Pert-11.png" width="700"> <br>
+
+#### Pembahasan :
 
