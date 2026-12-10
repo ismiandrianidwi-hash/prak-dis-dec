@@ -1,0 +1,50 @@
+# PRAKTIKUM MINGGU 11
+Nama : Dwi Ismi Andriani <br>
+Nim : 255410012 <br>
+Kelas : Informatika - 1 <br>
+
+Laporan praktikum ke - 11 <br>
+Topik : Sistem Terdesentralisasi, Blockchain dan Web 3.0 <br>
+
+# TUJUAN
+1. Memahami konsep dasar sistem terdesentralisasi, teknologi blockchain, serta keterkaitannya dengan evolusi Web 3.0.
+2. Memahami cara kerja kriptografi hashing (SHA-256) dan mekanisme pembentukan rantai blok (blockchain) melalui simulasi program berbasis Python (UtdiBlockchain).
+3. Mengenal jenis-jenis jaringan blockchain (public, private, dan consortium) serta mengonfigurasi lingkungan pengembangan pada jaringan Ethereum menggunakan wallet MetaMask dan testnet Sepolia.
+
+# DASAR TEORI
+ Sistem terdesentralisasi merupakan arsitektur komputasi yang mendelegasikan kontrol serta pengambilan keputusan ke sekumpulan node yang saling terhubung, sehingga tidak bergantung pada satu otoritas pusat tunggal. Konsep arsitektur ini menjadi fondasi bagi Web 3.0, yakni visi generasi ketiga internet yang menekankan transparansi serta kendali penuh pengguna atas data pribadinya—berbeda dengan Web 2.0 yang terpusat pada platform milik perusahaan teknologi besar. Untuk merealisasikan sistem terdesentralisasi dalam ekosistem Web 3.0, salah satu teknologi utama yang digunakan adalah blockchain (di samping teknologi lain seperti jaringan peer-to-peer dan Holochain).<br>
+
+ Secara teknis, blockchain bekerja dengan menyusun sekumpulan blok data yang saling terhubung dan dikunci menggunakan fungsi kriptografi hash. Hash merupakan representasi string heksadesimal unik dengan panjang tetap yang dihasilkan oleh algoritma tertentu (seperti SHA-256) dari suatu input data. Setiap blok di dalam rantai umumnya memuat indeks, timestamp, data transaksi, nilai nonce (number used only once), serta menyimpan nilai hash dari blok sebelumnya (previous hash), dimulai dari blok pertama yang disebut Genesis Block. Keterkaitan nilai hash antarblok ini menjamin integritas data karena perubahan sekecil apa pun pada satu blok akan mengubah hash-nya dan memutus validitas rantai blok berikutnya. <br>
+ 
+ Berdasarkan hak akses jaringannya, blockchain terbagi menjadi tiga tipe utama: public blockchain (terbuka bagi siapa saja secara global), private blockchain (terbatas pada jaringan lokal tertentu), dan consortium blockchain (terbatas bagi beberapa organisasi yang diberi izin). Ethereum merupakan salah satu implementasi public blockchain yang mendukung pengembangan aplikasi terdesentralisasi dan smart contract. Untuk berinteraksi dengan jaringan Ethereum, pengguna memerlukan dompet kripto (wallet) seperti MetaMask untuk mengelola akun dan kunci kriptografi, serta dapat memanfaatkan jaringan uji coba (testnet) seperti Sepolia beserta faucet guna melakukan pengujian transaksi tanpa menggunakan aset finansial nyata.
+
+ # PRAKTIK
+ ## 1. Tahap 1: Persiapan Direktori Kerja
+
+<img src="images/01_Pert-11.png" width="700"> <br>
+
+Pembahasan : <br>
+Pada tahap persiapan direktori kerja, seluruh file praktikum Modul 11 diorganisasikan ke dalam direktori 11/ yang telah tersedia di dalam struktur repositori utama praktikum (PRAK-DIS-DEC). Sebelum menjalankan skrip maupun membuat kode program baru, terminal diarahkan langsung ke direktori tersebut menggunakan perintah cd 11 (berlaku sama pada terminal Ubuntu maupun PowerShell). Langkah ini bertujuan untuk memisahkan berkas kode sumber Python (CoreBlockchain.py, UtdiBlockchain.py, dan blockchain_demo_01.py) serta dokumentasi laporan (README.md) dari modul-modul praktikum lainnya agar manajemen berkas dan pelacakan versi (version control) melalui Git tetap terstruktur rapi.
+
+ ## 2. Tahap 2: Praktik Hashing SHA-256 (Tugas 1)
+
+<img src="images/02_Pert-11.png" width="700"> <br>
+
+Pembahasan : <br>
+
+Pada tahap ini dilakukan pengujian fungsi kriptografi hashing menggunakan modul bawaan Python hashlib dengan algoritma SHA-256 melalui mode interaktif Python (py) pada direktori 11. Setiap string teks terlebih dahulu diubah ke format byte menggunakan encode('utf-8'), diproses dengan hashlib.sha256(), dan dikonversi menjadi representasi string heksadesimal melalui metode hexdigest(). Pada percobaan pertama sempat terjadi kendala SyntaxError: '(' was never closed akibat tanda kurung tutup pada fungsi print() terakhir yang tertinggal saat pengetikan. Setelah sintaks diperbaiki dan dijalankan ulang, diperoleh hasil bahwa teks "UTDI" menghasilkan nilai hash e26d7d497c24e33ca2027102df133770c250847dd64280218fb7cb38a5127e64, sedangkan teks "Fakultas Teknologi Informasi" menghasilkan nilai hash 55763386b23c14645c89874760dd19a42023e7b67b080e4d0d142ac82ef608fa.<br>
+
+   Simpulan Hasil Hashing Tugas 1:
+   1. Panjang Output Tetap (Fixed Length): Meskipun panjang teks input berbeda (4 karakter dan 28 karakter), algoritma SHA-256 selalu menghasilkan string hash heksadesimal dengan panjang tetap yakni 64 karakter (256 bit).
+   2. Deterministik & Unik: Input yang sama persis akan selalu menghasilkan nilai hash yang identik di sistem mana pun, sedangkan perubahan karakter sekecil apa pun akan menghasilkan nilai hash yang sepenuhnya berbeda.
+   3. Satu Arah (One-Way Function): Nilai hash bersifat satu arah sehingga tidak dapat dikembalikan ke bentuk teks aslinya, menjadikannya mekanisme yang efektif untuk mengunci dan menjaga integritas data pada blockchain.
+
+## 3. Tahap 3: Membuat Simulasi UtdiBlockchain (Tugas 2)
+### 1. Buat file pertama bernama CoreBlockchain.py:
+
+<img src="images/03_Pert-11.png" width="700"> <br>
+
+### 2. Buat file kedua bernama UtdiBlockchain.py:
+
+
+
