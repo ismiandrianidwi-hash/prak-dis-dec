@@ -1108,3 +1108,25 @@ Edit file konfigurasi sesuai modul:<br>
 
 <img src="images/02_pert 10.png" width="700"> <br>
 
+<img src="images/03_pert 10.png" width="700"> <br>
+
+Pembahasan :<br>
+
+
+### 5. Jalankan sisa perintah untuk mengaktifkan ulimit sesi ini dan mengatur PATH:
+
+
+<img src="images/04_pert 10.png" width="700"> <br>
+
+Pembahasan : <br>
+
+
+## 2. Membuat Klaster 3 Nodes (Simulasi Multi-Zone) 
+
+### 1. Jalankan Node 1 (Zone us-east-2a):
+
+<img src="images/05_pert 10.png" width="700"> <br>
+
+Pembahasan : <br>
+
+Pada tahap ini, node pertama (Node 1) dijalankan sebagai fondasi utama klaster YugabyteDB menggunakan perintah yugabyted start. Node ini dikonfigurasi untuk menggunakan alamat IP lokal 127.0.0.1 (--advertise_address), ditempatkan pada simulasi lokasi cloud aws.us-east-2.us-east-2a (--cloud_location), serta menyimpan seluruh berkas data dan log pada direktori ~/var/node1 (--base_dir). Eksekusi berhasil ditandai dengan munculnya status YugabyteDB Started, aktifnya antarmuka web pemantauan (YugabyteDB UI) pada port 15433, serta terbentuknya identitas klaster unik (Universe UUID) yang siap menjadi titik gabung (join) bagi node-node berikutnya.
