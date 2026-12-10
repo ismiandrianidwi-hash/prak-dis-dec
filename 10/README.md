@@ -1130,3 +1130,11 @@ Pembahasan : <br>
 Pembahasan : <br>
 
 Pada tahap ini, node pertama (Node 1) dijalankan sebagai fondasi utama klaster YugabyteDB menggunakan perintah yugabyted start. Node ini dikonfigurasi untuk menggunakan alamat IP lokal 127.0.0.1 (--advertise_address), ditempatkan pada simulasi lokasi cloud aws.us-east-2.us-east-2a (--cloud_location), serta menyimpan seluruh berkas data dan log pada direktori ~/var/node1 (--base_dir). Eksekusi berhasil ditandai dengan munculnya status YugabyteDB Started, aktifnya antarmuka web pemantauan (YugabyteDB UI) pada port 15433, serta terbentuknya identitas klaster unik (Universe UUID) yang siap menjadi titik gabung (join) bagi node-node berikutnya.
+
+### 2. Jalankan Node 2 (Zone us-east-2b) dan gabungkan ke Node 1:
+
+<img src="images/06_pert 10.png" width="700"> <br>
+
+Pembahasan : <br>
+
+
