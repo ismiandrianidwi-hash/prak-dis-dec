@@ -27,7 +27,7 @@ Berdasarkan hak akses jaringannya, blockchain terbagi menjadi tiga tipe utama: p
 
 <img src="images/01_Pert-11.png" width="700"> <br>
 
-Pembahasan : <br>
+#### Pembahasan : <br>
 Pada tahap persiapan direktori kerja, seluruh file praktikum Modul 11 diorganisasikan ke dalam direktori 11/ yang telah tersedia di dalam struktur repositori utama praktikum (PRAK-DIS-DEC). Sebelum menjalankan skrip maupun membuat kode program baru, terminal diarahkan langsung ke direktori tersebut menggunakan perintah cd 11 (berlaku sama pada terminal Ubuntu maupun PowerShell). Langkah ini bertujuan untuk memisahkan berkas kode sumber Python (CoreBlockchain.py, UtdiBlockchain.py, dan blockchain_demo_01.py) serta dokumentasi laporan (README.md) dari modul-modul praktikum lainnya agar manajemen berkas dan pelacakan versi (version control) melalui Git tetap terstruktur rapi.
 
 ## 2. Tahap 2: Praktik Hashing SHA-256 (Tugas 1)
@@ -101,3 +101,27 @@ Untuk melakukan pengujian transaksi dan pengembangan smart contract tanpa menggu
 ### 3. Mengisi Saldo Uji Coba via Chainlink Faucet:
 
 <img src="images/18_Pert-11.png" width="700"> <br>
+<img src="images/19_Pert-11.png" width="700"> <br>
+
+#### Pembahasan : 
+ Untuk mengisi saldo dompet uji coba tanpa menggunakan aset finansial nyata, dilakukan permintaan token testnet melalui situs Chainlink Faucet ([https://faucets.chain.link](https://faucets.chain.link)). Pada halaman pemilihan faucet, sempat dipilih opsi Ethereum Sepolia (Drips 0.5 ETH) yang memerlukan syarat kepemilikan saldo minimal 1 LINK di jaringan Ethereum Mainnet, sehingga pilihan dialihkan ke opsi Ethereum Sepolia (Drips 25 LINK) yang tidak mensyaratkan saldo Mainnet. Setelah menghubungkan akun dompet MetaMask melalui Google Chrome dan menyetujui permintaan tanda tangan digital (Signature request), proses pengiriman berhasil dieksekusi dengan status Finished (Success) untuk 25 LINK pada jaringan Ethereum Sepolia dengan kode bukti transaksi (Transaction Hash) 0x71d3...9be9.
+
+ #### Tugas 3 : 
+ 1. Menjelasan Istilah dalam Ekosistem Blockchain & Web 3.0
+    - DApps (Decentralized Applications): Aplikasi yang berjalan di atas jaringan peer-to-peer terdesentralisasi (seperti blockchain Ethereum) menggunakan smart contract sebagai logika backend-nya, sehingga tidak dikendalikan oleh satu server atau otoritas pusat tunggal.
+    - NFT (Non-Fungible Token): Aset kripto unik yang tersimpan di blockchain untuk merepresentasikan bukti kepemilikan dan keaslian atas barang digital maupun fisik tertentu (seperti karya seni, sertifikat, atau item gim) yang tidak dapat dipertukarkan secara setara satu sama lain.
+    - DEX (Decentralized Exchange): Platform pertukaran aset kripto yang beroperasi secara otomatis tanpa perantara pihak ketiga melalui mekanisme smart contract dan liquidity pool, sehingga pengguna tetap memegang kendali penuh atas aset di dalam wallet pribadinya selama bertransaksi.
+    - Tokenization: Proses mengubah hak kepemilikan atau nilai dari suatu aset dunia nyata (real-world assets seperti properti, saham, atau komoditas) maupun aset digital menjadi token kriptografi di atas jaringan blockchain agar lebih mudah dibagi, dilacak, dan diperdagangkan.
+    - Stablecoins: Jenis mata uang kripto yang nilainya dirancang stabil dengan mematok (pegging) harganya terhadap aset cadangan yang stabil, seperti mata uang fiat (misalnya 1 USDT atau USDC bernilai setara 1 Dolar AS) maupun komoditas emas, guna mengurangi volatilitas harga.
+
+2. Peranti Pengembangan (Development Tools) DApps di Ethereum
+
+Jika akan membangun DApps di jaringan Ethereum, kombinasi peranti pengembangan (tech stack) yang digunakan meliputi Solidity, Hardhat (atau Foundry), Ethers.js / Web3.js, React.js / Next.js, serta MetaMask dengan jaringan uji coba Sepolia. Pemilihan peranti tersebut didasarkan pada alasan berikut:
+
+- Solidity: Bahasa pemrograman utama berorientasi kontrak yang dirancang khusus untuk mengeksekusi smart contract pada Ethereum Virtual Machine (EVM), dengan dukungan dokumentasi serta pustaka keamanan standar industri seperti OpenZeppelin yang sangat matang.
+- Hardhat: Kerangka kerja (framework) pengembangan Ethereum berbasis JavaScript/TypeScript yang memudahkan proses kompilasi, pengujian otomatis (unit testing), debugging pesan error secara detail, serta skrip deployment smart contract ke jaringan lokal maupun testnet seperti Sepolia.
+- Ethers.js: Pustaka penghubung antara antarmuka aplikasi web (frontend) dengan blockchain Ethereum yang berukuran ringan, modular, serta memiliki dukungan tipe data yang kuat untuk membaca data on-chain maupun mengirim transaksi yang ditandatangani melalui MetaMask.
+- React.js / Next.js & MetaMask: Memungkinkan pembangunan antarmuka pengguna modern yang terintegrasi mulus dengan ekstensi dompet MetaMask sebagai gerbang autentikasi akun dan penandatanganan transaksi pengguna di sisi klien.
+
+# KESIMPULAN
+Berdasarkan praktikum yang telah dilaksanakan, dapat disimpulkan bahwa sistem terdesentralisasi menghilangkan ketergantungan pada otoritas pusat melalui distribusi kontrol antar-node, yang direalisasikan dalam teknologi blockchain sebagai fondasi utama evolusi Web 3.0. Melalui simulasi program Python (UtdiBlockchain), terbukti bahwa algoritma kriptografi SHA-256 menghasilkan identitas hash heksadesimal unik berpanjang tetap yang mengunci setiap blok secara berantai terhadap blok sebelumnya demi menjamin keutuhan dan keamanan data. Selain itu, konfigurasi dompet MetaMask pada jaringan uji coba Sepolia beserta pengisian token melalui Chainlink Faucet berhasil menyediakan lingkungan simulasi transaksi jaringan public blockchain Ethereum yang aman sebagai persiapan tahap pengembangan smart contract dan DApps berikutnya.
