@@ -128,4 +128,9 @@ Program simple_chat.py mengimplementasikan komunikasi chat dua arah secara langs
   #### Pembahasan :
   Pada pengujian ini, program simple_chat.py dijalankan secara bersamaan pada dua jendela terminal terpisah untuk mensimulasikan dua node dalam jaringan P2P. Terminal 1 berperan sebagai Node A dengan port lokal 5001 yang terhubung ke target localhost:5002, sedangkan Terminal 2 berperan sebagai Node B dengan port lokal 5002 yang terhubung ke target localhost:5001. Setelah kedua node berhasil terhubung sebagai client sekaligus server, komunikasi dua arah berlangsung secara langsung (real-time). Pesan "Halo Ismi!" yang dikirim dari Node A langsung diterima dan ditampilkan oleh Node B sebagai [Peer]: Halo Ismi!, begitu pula balasan "Iya saya di sini." dari Node B berhasil diterima oleh Node A. Hal ini membuktikan bahwa konsep Peer-to-Peer berjalan dengan baik karena kedua node dapat mengirim dan menerima pesan tanpa memerlukan server pusat sebagai perantara. Ohiya, pada hasil output: teks <_io.TextIOWrapper name='<stderr>'...> muncul karena penulisan print(sys.stderr, ...) pada kode modul seharusnya menggunakan parameter file=sys.stderr, tetapi secara fungsi komunikasi chat tetap berjalan dengan sukses.
 
+### 3. Tugas Pertanyaan :
+1. Jelaskan bagian dalam program tersebut yang digunakan untuk:
+#### a. Membuka port yang akan menerima dan mengirim pesan
+#### b. Menerima pesan
+#### c. Menerima pesan
 
