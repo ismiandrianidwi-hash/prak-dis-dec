@@ -218,10 +218,10 @@ if __name__ == "__main__":
     dht.cari_data("source_code.py")
     dht.cari_data("praktikum.py")
     ```
- #### Pembahasan :
- Program dht.py yang disimpan di dalam direktori src/02 mensimulasikan cara kerja Distributed Hash Table (DHT) untuk menyimpan dan mencari data secara terdesentralisasi pada jaringan Peer-to-Peer (P2P). Setiap node (Node A, Node B, Node C) maupun nama berkas dipetakan menjadi nilai ID numerik 8-bit (0–255) melalui fungsi hitung_hash_8bit() yang memanfaatkan dua digit heksadesimal terakhir dari hasil hash SHA-1. Selanjutnya, kelas LingkaranDHT mengurutkan seluruh node berdasarkan nilai ID-nya untuk membentuk topologi cincin (ring). Ketika metode simpan_data() atau cari_data() dipanggil, program menghitung Key ID dari nama berkas lalu memanggil cari_node_terdekat() guna mengarahkan permintaan ke node pertama yang memiliki ID lebih besar atau sama dengan Key ID tersebut (atau kembali ke node pertama di awal cincin jika tidak ada yang lebih besar). Hasil pengujian nantinya akan menampilkan [SUKSES] untuk berkas yang telah tersimpan di node target (tugas_jaringan.pdf dan source_code.py), serta [GAGAL] untuk berkas yang belum pernah disimpan (praktikum.py).
+#### Pembahasan :
+Program dht.py yang disimpan di dalam direktori src/02 mensimulasikan cara kerja Distributed Hash Table (DHT) untuk menyimpan dan mencari data secara terdesentralisasi pada jaringan Peer-to-Peer (P2P). Setiap node (Node A, Node B, Node C) maupun nama berkas dipetakan menjadi nilai ID numerik 8-bit (0–255) melalui fungsi hitung_hash_8bit() yang memanfaatkan dua digit heksadesimal terakhir dari hasil hash SHA-1. Selanjutnya, kelas LingkaranDHT mengurutkan seluruh node berdasarkan nilai ID-nya untuk membentuk topologi cincin (ring). Ketika metode simpan_data() atau cari_data() dipanggil, program menghitung Key ID dari nama berkas lalu memanggil cari_node_terdekat() guna mengarahkan permintaan ke node pertama yang memiliki ID lebih besar atau sama dengan Key ID tersebut (atau kembali ke node pertama di awal cincin jika tidak ada yang lebih besar). Hasil pengujian nantinya akan menampilkan [SUKSES] untuk berkas yang telah tersimpan di node target (tugas_jaringan.pdf dan source_code.py), serta [GAGAL] untuk berkas yang belum pernah disimpan (praktikum.py).
 
- ### 2. Menjalankan program di terminal
+### 2. Menjalankan program di terminal
  
 
 
