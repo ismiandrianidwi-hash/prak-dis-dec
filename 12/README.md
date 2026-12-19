@@ -44,7 +44,7 @@ Torrent (BitTorrent) adalah salah satu protokol berbagi berkas (file sharing) P2
 Pada tahap persiapan ini, terminal Git Bash diarahkan ke direktori kerja Modul 12 menggunakan perintah cd 12 agar seluruh berkas praktikum dan konfigurasi tersimpan rapi di dalam folder khusus. Selanjutnya, dibuat sebuah lingkungan virtual Python (virtual environment) bernama .venv melalui perintah python -m venv .venv, lalu diaktifkan dengan source .venv/Scripts/activate. Keberhasilan aktivasi ditandai dengan munculnya label (.venv) pada baris prompt terminal, yang memastikan bahwa instalasi library tambahan seperti bcoding nantinya terisolasi secara rapi dan tidak mengganggu dependensi Python global maupun proyek dari modul lainnya.
 
 ## 1. Sub-topik 1: Koneksi Antar Nodes (simple_chat.py)
-### 1. buat file dan Salin kode simple_chat.pybernama simple_chat.py.
+### 1. buat file dan Salin kode bernama simple_chat.py.
 #### simple_chat.py.
 ```
 import socket
@@ -131,6 +131,98 @@ Program simple_chat.py mengimplementasikan komunikasi chat dua arah secara langs
 ### 3. Tugas Pertanyaan :
 1. Jelaskan bagian dalam program tersebut yang digunakan untuk:
 #### a. Membuka port yang akan menerima dan mengirim pesan
+#### Jawaban :
+Program membuat objek socket TCP berbasis IPv4 (socket.AF_INET dan socket.SOCK_STREAM) untuk kedua peran. Pada sisi server (penerima), socket diikat ke semua antarmuka jaringan lokal pada nomor port pilihan pengguna menggunakan perintah bind(('0.0.0.0', port_saya)), lalu diaktifkan untuk mendengarkan koneksi masuk melalui listen(1). Sementara itu, pada sisi client (pengirim), program membuat socket baru dan langsung membuka koneksi menuju alamat IP serta port server milik peer tujuan menggunakan perintah connect((ip_tujuan, port_tujuan)).
+
 #### b. Menerima pesan
+#### Jawaban :
+Proses penerimaan pesan ditangani oleh fungsi terima_pesan(port_saya) yang dijalankan pada thread terpisah (daemon thread) agar berjalan di latar belakang tanpa mengganggu input pengguna. Fungsi ini menerima koneksi yang masuk dengan server_socket.accept(), kemudian di dalam perulangan while True terus membaca data yang dikirim peer melalui koneksi.recv(1024) dengan batas maksimal 1024 byte. Jika data berhasil diterima, data biner tersebut diterjemahkan kembali menjadi teks menggunakan decode('utf-8') dan langsung ditampilkan di layar dengan label [Peer]:.
+
 #### c. Menerima pesan
+#### Jawaban :
+Proses pengiriman pesan ditangani oleh fungsi kirim_pesan(ip_tujuan, port_tujuan) yang berjalan pada thread utama. Di dalam perulangan while True, program membaca teks yang diketik pengguna melalui input(). Selama pengguna tidak mengetik 'keluar', teks tersebut diubah dari format string menjadi biner menggunakan encode('utf-8'), lalu dikirim seluruhnya ke peer tujuan melalui perintah client_socket.sendall().
+
+## 2. Sub-topik 2: DHT (dht.py)
+### 1. Buat file baru Salin kode bernama dht.py
+<img src="images/04_pert_12.png" width="700"> <br>
+```
+import hashlib
+
+def hitung_hash_8bit(teks):
+    sha1 = hashlib.sha1(teks.encode('utf-8')).hexdigest()
+    return int(sha1[-2:], 16)
+
+class NodeP2P:
+    def __init__(self, nama_node):
+        self.nama = nama_node
+        self.id = hitung_hash_8bit(nama_node)
+        self.penyimpanan_lokal = {} 
+        print(f"Node '{self.nama}' berhasil dibuat dengan ID: {self.id}")
+
+class LingkaranDHT:
+    def __init__(self):
+        self.daftar_node = []
+
+    def tambah_node(self, node):
+        self.daftar_node.append(node)
+        self.daftar_node.sort(key=lambda x: x.id)
+
+    def cari_node_terdekat(self, key_data):
+        for node in self.daftar_node:
+            if node.id >= key_data:
+                return node
+        return self.daftar_node[0]
+
+    def simpan_data(self, nama_file, isi_konten):
+        key_data = hitung_hash_8bit(nama_file)
+        node_target = self.cari_node_terdekat(key_data)
+        
+        node_target.penyimpanan_lokal[key_data] = (nama_file, isi_konten)
+        print(f"[SIMPAN] File '{nama_file}' (Key ID: {key_data}) disimpan di Node '{node_target.nama}' (Node ID: {node_target.id})")
+
+    def cari_data(self, nama_file):
+        key_data = hitung_hash_8bit(nama_file)
+        node_target = self.cari_node_terdekat(key_data)
+        
+        print(f"\n[PENCARIAN] Mencari file '{nama_file}' dengan Key ID: {key_data}...")
+        print(f"[ROUTING] Request diarahkan ke Node terdekat: '{node_target.nama}' (Node ID: {node_target.id})")
+        
+        if key_data in node_target.penyimpanan_lokal:
+            nama, konten = node_target.penyimpanan_lokal[key_data]
+            print(f"[SUKSES] Data ditemukan! Isi konten: '{konten}'")
+        else:
+            print("[GAGAL] Data tidak ditemukan di jaringan.")
+
+if __name__ == "__main__":
+    print("=== Praktikum Modul 12 - Teknologi P2P - Simulasi Distributed Hash Table (DHT) ===")
+    
+    dht = LingkaranDHT()
+    
+    node_a = NodeP2P("Node A")
+    node_b = NodeP2P("Node B")
+    node_c = NodeP2P("Node C")
+    
+    dht.tambah_node(node_a)
+    dht.tambah_node(node_b)
+    dht.tambah_node(node_c)
+    
+    print("\nUrutan Node dalam Lingkaran DHT (Ring):")
+    for n in dht.daftar_node:
+        print(f" -> Node ID: {n.id} ({n.nama})")
+        
+    dht.simpan_data("tugas_jaringan.pdf", "Konten: Laporan Praktikum Modul 1")
+    dht.simpan_data("foto_makrab.jpg", "Konten: Data biner gambar makrab angkatan")
+    dht.simpan_data("source_code.py", "Konten: print('Hello P2P')")
+    
+    dht.cari_data("tugas_jaringan.pdf")
+    dht.cari_data("source_code.py")
+    dht.cari_data("praktikum.py")
+    ```
+ #### Pembahasan :
+ Program dht.py yang disimpan di dalam direktori src/02 mensimulasikan cara kerja Distributed Hash Table (DHT) untuk menyimpan dan mencari data secara terdesentralisasi pada jaringan Peer-to-Peer (P2P). Setiap node (Node A, Node B, Node C) maupun nama berkas dipetakan menjadi nilai ID numerik 8-bit (0–255) melalui fungsi hitung_hash_8bit() yang memanfaatkan dua digit heksadesimal terakhir dari hasil hash SHA-1. Selanjutnya, kelas LingkaranDHT mengurutkan seluruh node berdasarkan nilai ID-nya untuk membentuk topologi cincin (ring). Ketika metode simpan_data() atau cari_data() dipanggil, program menghitung Key ID dari nama berkas lalu memanggil cari_node_terdekat() guna mengarahkan permintaan ke node pertama yang memiliki ID lebih besar atau sama dengan Key ID tersebut (atau kembali ke node pertama di awal cincin jika tidak ada yang lebih besar). Hasil pengujian nantinya akan menampilkan [SUKSES] untuk berkas yang telah tersimpan di node target (tugas_jaringan.pdf dan source_code.py), serta [GAGAL] untuk berkas yang belum pernah disimpan (praktikum.py).
+
+ ### 2. Menjalankan program di terminal
+ 
+
+
 
