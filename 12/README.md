@@ -119,10 +119,10 @@ if __name__ == "__main__":
 Program simple_chat.py mengimplementasikan komunikasi chat dua arah secara langsung antar node (P2P) menggunakan socket TCP (socket.AF_INET, socket.SOCK_STREAM) dan multithreading pada Python. Saat dijalankan, program meminta pengguna memasukkan port_lokal lalu menjalankan fungsi terima_pesan di dalam thread terpisah (daemon thread) agar node dapat berfungsi sebagai server yang mendengarkan koneksi masuk pada alamat 0.0.0.0 dan menerima pesan secara real-time di latar belakang tanpa mengganggu input pengguna. Setelah jeda singkat satu detik, thread utama meminta alamat IP dan port tujuan untuk menjalankan fungsi kirim_pesan sebagai client yang terhubung ke peer lain. Setiap pesan yang diketik di-encode ke format UTF-8 lalu dikirim melalui sendall(), sedangkan pesan yang masuk di sisi penerima di-decode dan ditampilkan di layar secara bersamaan hingga pengguna mengetik 'keluar' untuk menutup koneksi.   
 
 ### 2. Pengujian Komunikasi Chat Antar Node (Node A dan Node B)
-  - Terminal 1 (Node A):
+  - Terminal 1 (Node A):<br>
   <img src="images/02_pert_12.png" width="700"> <br>
 
-  - Terminal 2 (Node B):
+  - Terminal 2 (Node B):<br>
   <img src="images/03_pert_12.png" width="700"> <br>
 
   #### Pembahasan :
