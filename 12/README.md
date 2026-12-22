@@ -224,6 +224,50 @@ Program dht.py yang disimpan di dalam direktori src/02 mensimulasikan cara kerja
 
 ### 2. Menjalankan program di terminal
  
+ <img src="images/05_pert_12.png" width="700"> <br>
+
+ #### Jawaban Soal 2 dan Pembahasan :
+
+ 1. Penjelasan Singkat Program dht.py
+
+ Program dht.py mensimulasikan mekanisme penyimpanan dan pencarian data secara terdesentralisasi pada jaringan Peer-to-Peer (P2P) menggunakan Distributed Hash Table (DHT) dengan topologi cincin (ring). Program ini bekerja dengan mengubah nama setiap node dan nama setiap berkas menjadi angka ID 8-bit (rentang 0–255) menggunakan fungsi hash SHA-1. Seluruh node yang terdaftar diurutkan berdasarkan nilai ID-nya dari yang terkecil ke yang terbesar. Saat menyimpan atau mencari berkas, program tidak bertanya ke server pusat, melainkan langsung menghitung Key ID dari nama berkas tersebut dan mengarahkan permintaan ke node penanggung jawab yang memiliki ID terdekat ($\ge$ Key ID).
+
+ 2. Cara Kerja DHT dalam Pencarian Data dan Algoritmanya
+
+ ####  Cara Kerja Pencarian Data
+
+Pada DHT, setiap node bertanggung jawab atas rentang ID tertentu. Karena fungsi hash bersifat konsisten (deterministic), setiap kali suatu node ingin mencari berkas tertentu, ia tidak perlu menanyakan ke seluruh node di jaringan. Ia cukup menghitung nilai hash (Key ID) dari nama berkas yang dicari, lalu membandingkannya dengan daftar ID node yang ada di dalam cincin DHT. Permintaan pencarian (routing) akan langsung diarahkan ke node pertama yang memiliki ID lebih besar atau sama dengan Key ID berkas tersebut (successor). Jika Key ID lebih besar dari ID semua node yang ada, pencarian otomatis berputar kembali (wrap around) ke node dengan ID terkecil di awal cincin.
+
+#### Algoritma Pencarian Data pada DHT
+1. Mulai.
+
+2. Input nama berkas yang akan dicari (nama_file).
+
+3. Hitung Hash: Ubah nama_file menjadi nilai hash SHA-1, ambil 2 digit heksadesimal terakhirnya, lalu konversi ke bilangan desimal 8-bit (0–255) sebagai key_data.
+
+4. Cari Node Terdekat (cari_node_terdekat):
+    - Telusuri seluruh node di dalam daftar_node (yang sudah terurut menaik berdasarkan node.id).
+    - Jika ditemukan node.id >= key_data, tetapkan node tersebut sebagai node_target dan hentikan penelusuran.
+    - Jika tidak ada node yang memenuhi syarat tersebut (nilai key_data lebih besar dari semua node.id), tetapkan node pertama (daftar_node[0]) sebagai node_target.
+
+5. Routing & Pengecekan Data: Arahkan permintaan pencarian ke node_target, lalu periksa apakah key_data terdapat di dalam penyimpanan lokal (penyimpanan_lokal) milik node_target:
+    - Jika ada: Tampilkan pesan [SUKSES] beserta nama dan isi konten data.
+    - Jika tidak ada: Tampilkan pesan [GAGAL] Data tidak ditemukan di jaringan.
+
+6. Selesai.
+
+## 3. Sub-topik 3 : Torrent (read_torrent.py)
+
+### 1. Install library bcoding:
+
+  <img src="images/06_pert_12.png" width="700"> <br>
+
+#### Pembahasan : 
+Dilakukan instalasi library bcoding menggunakan perintah uv pip install bcoding melalui terminal Git Bash. Proses instalasi berjalan dengan cepat ke dalam lingkungan virtual Python 3.15.0 yang berada di direktori 12\.venv, ditandai dengan keberhasilan pemasangan paket bcoding==1.5 dalam waktu 44 ms. Library ini diperlukan agar program read_torrent.py nantinya dapat melakukan proses decode dan encode format Bencoding untuk membaca metadata yang tersimpan di dalam berkas .torrent.
+
+### 2. Unduh file .torrent:
+
+  <img src="images/07_pert_12.png" width="700"> <br>
 
 
 
