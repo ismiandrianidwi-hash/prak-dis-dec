@@ -269,5 +269,69 @@ Dilakukan instalasi library bcoding menggunakan perintah uv pip install bcoding 
 
   <img src="images/07_pert_12.png" width="700"> <br>
 
+  <img src="images/08_pert_12.png" width="700"> <br>
+
+#### Pembahasan :
+Berkas FreeBSD-15.2-RELEASE-amd64-bootonly.iso.torrent yang diunduh dari situs FOSS Torrents ditempatkan di dalam direktori 12/src/03, sejajar dengan skrip read_torrent.py. Berkas .torrent ini berukuran kecil karena hanya menyimpan metadata mengenai berkas utama dalam format biner Bencoding, bukan keseluruhan file ISO. Oleh sebab itu, ketika dibuka secara langsung di editor teks, yang terlihat hanya teks terstruktur pada bagian awal (seperti alamat tracker) diikuti oleh karakter biner acak pada bagian pieces yang berisi kumpulan hash SHA-1 mentah dari setiap potongan berkas.
+
+### 3. Buat dan jalankan read_torrent.py (versi awal sesuai modul):
+
+  <img src="images/09_pert_12.png" width="700"> <br>
+
+#### Pembahasan :
+Pada tahap ini, berkas FreeBSD-15.2-RELEASE-amd64-bootonly.iso.torrent dan skrip read_torrent.py ditempatkan sejajar di dalam direktori 12/src/03. Berkas .torrent tersebut menyimpan metadata dalam format biner Bencoding, sehingga ketika dibuka langsung di editor teks hanya menampilkan teks terstruktur di bagian awal (seperti alamat tracker) diikuti karakter biner acak pada bagian pieces yang berisi kumpulan hash SHA-1 mentah. Program read_torrent.py kemudian memanfaatkan pustaka bcoding untuk melakukan decode isi berkas .torrent agar dapat dibaca dengan mudah. Saat dijalankan menggunakan lingkungan virtual Python melalui PowerShell (..\..\.venv\Scripts\python.exe read_torrent.py), program berhasil mengekstrak metadata utama berupa alamat Tracker (udp://[fosstorrents.com:6969/announce](https://fosstorrents.com:6969/announce)), nama berkas asli (FreeBSD-15.2-RELEASE-amd64-bootonly.iso), ukuran berkas sebesar 551546880 bytes, serta ukuran tiap potongan (piece) sebesar 262144 bytes (256 KB). Selain itu, program menghitung ulang nilai Info Hash SHA-1 (a80d47c05da4a75019143b76b1f3ce288345e8e2) dari kamus info yang di-bencode sebagai identitas unik torrent di jaringan P2P, serta membagi panjang data pieces (42.080 byte) dengan 20 byte (ukuran satu hash SHA-1) sehingga diperoleh total 2104 potongan berkas.
+
+### 4. Modifikasi read_torrent.py (Tugas nomor 3):
+
+```
+import bcoding
+import hashlib
+import sys
+
+def baca_metadata_torrent(path_file_torrent):
+    print(f"=== ANALISIS METADATA TORRENT: {path_file_torrent} ===")
+    try:
+        with open(path_file_torrent, 'rb') as f:
+            data_torrent = bcoding.bdecode(f)
+
+        print(f"[TRACKER URL]  : {data_torrent.get('announce')}")
+        info = data_torrent.get('info')
+        if info:
+            print(f"[NAMA FILE]    : {info.get('name')}")
+            print(f"[UKURAN FILE]  : {info.get('length')} bytes")
+            print(f"[UKURAN PIECE] : {info.get('piece length')} bytes")
+
+            info_bencoded = bcoding.bencode(info)
+            info_hash = hashlib.sha1(info_bencoded).hexdigest()
+            print(f"[INFO HASH]    : {info_hash}")
+
+            jumlah_pieces = len(info.get('pieces')) // 20
+            print(f"[TOTAL PIECES] : {jumlah_pieces} potongan")
+    except FileNotFoundError:
+        print("Gagal: File .torrent tidak ditemukan. Pastikan path benar.")
+    except Exception as e:
+        print(f"Error saat membaca torrent: {e}")
+
+if __name__ == "__main__":
+    if len(sys.argv) < 2:
+        print("Penggunaan: python read_torrent.py <namafile.torrent>")
+    else:
+        nama_file = sys.argv[1]
+        baca_metadata_torrent(nama_file)
+```
+#### Output :
+
+  <img src="images/10_pert_12.png" width="700"> <br>
+
+#### Pembahasan :
+Program read_torrent.py telah dimodifikasi agar lebih fleksibel dengan menambahkan modul sys dan memanfaatkan sys.argv[1] untuk menerima nama berkas .torrent secara dinamis melalui argumen baris perintah (command-line argument). Sebelumnya, nama berkas dikunci (hardcode) langsung di dalam skrip sehingga kurang praktis apabila ingin menganalisis berkas .torrent yang berbeda. Setelah ditambahkan validasi panjang argumen (len(sys.argv) < 2) untuk mencegah error ketika pengguna lupa memasukkan nama berkas, program diuji kembali melalui PowerShell dengan menjalankan ..\..\.venv\Scripts\python.exe read_torrent.py FreeBSD-15.2-RELEASE-amd64-bootonly.iso.torrent. Hasil pengujian menunjukkan program berhasil membaca dan menampilkan metadata lengkap secara akurat, mulai dari alamat Tracker (udp://[fosstorrents.com:6969/announce](https://fosstorrents.com:6969/announce)), nama berkas, ukuran berkas (551546880 bytes), ukuran piece (262144 bytes), Info Hash (a80d47c05da4a75019143b76b1f3ce288345e8e2), hingga total 2104 potongan tanpa perlu mengubah kode sumber lagi.
+
+# KESIMPULAN :
+Berdasarkan seluruh rangkaian praktikum Modul 12 mengenai Teknologi Peer-to-Peer (P2P) yang telah dilakukan, dapat disimpulkan bahwa arsitektur P2P mampu mendukung komunikasi, penyimpanan, serta distribusi data secara terdesentralisasi tanpa bergantung pada satu server pusat. Pada implementasi simple_chat.py, setiap node dapat bertindak sekaligus sebagai pengirim dan penerima pesan melalui komunikasi socket. Selanjutnya, simulasi dht.py membuktikan bahwa Distributed Hash Table (DHT) bertopologi cincin (ring) menggunakan fungsi hash SHA-1 8-bit efektif dalam memetakan dan mengarahkan pencarian data secara langsung ke node target terdekat berdasarkan nilai Key ID. Terakhir, analisis metadata pada berkas .torrent menggunakan pustaka bcoding pada read_torrent.py menunjukkan bagaimana sistem BitTorrent menyimpan informasi penting—seperti alamat tracker, ukuran berkas, ukuran dan jumlah potongan (pieces), serta Info Hash—dalam format biner Bencoding. Penambahan dukungan argumen baris perintah (sys.argv) juga membuat skrip read_torrent.py menjadi lebih fleksibel karena dapat menganalisis berbagai berkas .torrent langsung melalui terminal tanpa perlu mengubah kode sumber.
+
+
+
+
+
 
 
